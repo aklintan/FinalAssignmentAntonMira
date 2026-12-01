@@ -9,4 +9,15 @@ export default class Character {
     draw() {
         rect(this.x, this.y, this.width, this.height);
     }
+    
+update() {
+    if (keyIsDown(LEFT_ARROW)) {
+        this.x -= 5;
+    }
+    if (keyIsDown(RIGHT_ARROW)) {
+        this.x += 5;
+    }
 }
+
+}
+

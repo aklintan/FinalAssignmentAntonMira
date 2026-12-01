@@ -10,4 +10,5 @@ function setup() {
 function draw() {
     background("blue");
     character.draw();
+    character.update();
 }
