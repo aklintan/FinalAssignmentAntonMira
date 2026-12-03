@@ -2,12 +2,17 @@ import Character from './character.js';
 import Platform from './platform.js';
 
 let character;
-let platform;
+let platforms = [];
 
 function setup() {
     createCanvas(500, 500);
     character = new Character(225, 225, 50, 50);
-    platform = new Platform(225, 350, 90, 20);
+
+    platforms.push(new Platform(205, 350, 90, 20));
+
+    platforms.push(new Platform(random(0,410), 270, 90, 20));
+    platforms.push(new Platform(random(0,410), 190, 90, 20));
+    platforms.push(new Platform(random(0,410), 110, 90, 20));
 }
 
 function draw() {
@@ -16,19 +21,25 @@ function draw() {
     character.fall();
     character.update();
 
-    const hitTopOfPlatform =
-        character.y + character.height >= platform.yPos &&
-        character.y + character.height <= platform.yPos + platform.height &&
-        character.x + character.width > platform.xPos &&
-        character.x < platform.xPos + platform.width &&
-        character.vy >= 0;
+    for (let i = 0; i < platforms. length; i++) {
+        let p = platforms[i];
+
+        let hitTopOfPlatform =
+            character.y + character.height >= p.yPos &&
+            character.y + character.height <= p.yPos + p.height &&
+            character.x + character.width > p.xPos &&
+            character.x < p.xPos + p.width &&
+            character.vy >= 0;
 
     if (hitTopOfPlatform) {
-        character.y = platform.yPos - character.height;
+        character.y = p.yPos - character.height;
         character.bounce();
     }
 
-    platform.draw();
+    p.draw();
+
+}
+
     character.draw();
 }
 
