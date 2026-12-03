@@ -3,16 +3,34 @@ import Platform from './platform.js';
 
 let character;
 let platforms = [];
+const platformSpeed = 2;
+const platformGap = 80;
+const platformWidth = 90;
+const platformHeight = 20;
 
 function setup() {
     createCanvas(500, 500);
     character = new Character(225, 225, 50, 50);
 
-    platforms.push(new Platform(205, 350, 90, 20));
+    // Enough platforms so the highest one sits above the top edge (y < 0)
+    const platformCount = ceil(height / platformGap) + 1;
+    const startPlatformY = character.y + character.height;
 
-    platforms.push(new Platform(random(0,410), 270, 90, 20));
-    platforms.push(new Platform(random(0,410), 190, 90, 20));
-    platforms.push(new Platform(random(0,410), 110, 90, 20));
+    for (let i = 0; i < platformCount; i++) {
+        // First platform is centered under the character; the rest are randomized horizontally
+        const xPos = i === 0 ?
+            character.x + character.width / 2 - platformWidth / 2 :
+            random(0, width - platformWidth);
+
+        platforms.push(
+            new Platform(
+                xPos,
+                startPlatformY - i * platformGap,
+                platformWidth,
+                platformHeight
+            )
+        );
+    }
 }
 
 function draw() {
@@ -21,8 +39,21 @@ function draw() {
     character.fall();
     character.update();
 
-    for (let i = 0; i < platforms. length; i++) {
+    for (let i = 0; i < platforms.length; i++) {
         let p = platforms[i];
+
+        p.moveDown(platformSpeed);
+
+        if (p.yPos > height) {
+            let highestY = platforms[0].yPos;
+            for (let j = 1; j < platforms.length; j++) {
+                if (platforms[j].yPos < highestY) {
+                    highestY = platforms[j].yPos;
+                }
+            }
+
+            p.resetAbove(highestY - platformGap, 0, width - p.width);
+        }
 
         let hitTopOfPlatform =
             character.y + character.height >= p.yPos &&
@@ -31,14 +62,13 @@ function draw() {
             character.x < p.xPos + p.width &&
             character.vy >= 0;
 
-    if (hitTopOfPlatform) {
-        character.y = p.yPos - character.height;
-        character.bounce();
+        if (hitTopOfPlatform) {
+            character.y = p.yPos - character.height;
+            character.bounce();
+        }
+
+        p.draw();
     }
-
-    p.draw();
-
-}
 
     character.draw();
 }

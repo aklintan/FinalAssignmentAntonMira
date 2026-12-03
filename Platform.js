@@ -10,12 +10,17 @@ export default class Platform {
         this.width = width;
         this.height = height;
     }
-    
+
     draw() {
         rect(this.xPos, this.yPos, this.width, this.height);
-    }   
+    }
 
-    move() {
-        this.xPos -= 1;
+    moveDown(speed = 2) {
+        this.yPos += speed;
+    }
+
+    resetAbove(y, minX = 0, maxX = 410) {
+        this.xPos = random(minX, maxX);
+        this.yPos = y;
     }
 }
