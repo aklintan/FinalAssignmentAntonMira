@@ -1,24 +1,28 @@
 import Character from './character.js';
 import Platform from './platform.js';
+import Button from './startButton.js';
 
 let character;
 let platforms = [];
+let gameState = "start"; // "start" | "playing"
+
 const platformSpeed = 4.5;
 const platformGap = 80;
 const platformWidth = 90;
 const platformHeight = 20;
 
+const startButton = new Button(175, 230, 150, 50, "Start Game");
+
 function setup() {
     createCanvas(500, 500);
     frameRate(30);
+
     character = new Character(225, 225, 50, 50);
 
-    // Enough platforms so the highest one sits above the top edge (y < 0)
     const platformCount = ceil(height / platformGap) + 1;
     const startPlatformY = character.y + character.height;
 
     for (let i = 0; i < platformCount; i++) {
-        // First platform is centered under the character; the rest are randomized horizontally
         const xPos = i === 0 ?
             character.x + character.width / 2 - platformWidth / 2 :
             random(0, width - platformWidth);
@@ -37,6 +41,25 @@ function setup() {
 function draw() {
     background("blue");
 
+    if (gameState === "start") {
+        drawStartScreen();
+    } else if (gameState === "playing") {
+        updateAndDrawGameplay();
+    }
+}
+
+function drawStartScreen() {
+    push();
+    fill("white");
+    textAlign(CENTER, CENTER);
+    textSize(32);
+    text("Platform Bounce", width / 2, 160);
+    pop();
+
+    startButton.draw(mouseX, mouseY);
+}
+
+function updateAndDrawGameplay() {
     character.fall();
     character.update();
 
@@ -72,6 +95,15 @@ function draw() {
     }
 
     character.draw();
+}
+
+function mousePressed() {
+    if (
+        gameState === "start" &&
+        startButton.isInside(mouseX, mouseY)
+    ) {
+        gameState = "playing";
+    }
 }
 
 
