@@ -48,11 +48,11 @@ export default class Character {
     }
 
     fall() {
-        this.vy += 0.5;
+        this.vy += 0.1;
     }
 
     bounce() {
-        this.vy = -12;
+        this.vy = -2;
     }
 
     

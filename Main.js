@@ -3,13 +3,14 @@ import Platform from './platform.js';
 
 let character;
 let platforms = [];
-const platformSpeed = 2;
+const platformSpeed = 4.5;
 const platformGap = 80;
 const platformWidth = 90;
 const platformHeight = 20;
 
 function setup() {
     createCanvas(500, 500);
+    frameRate(30);
     character = new Character(225, 225, 50, 50);
 
     // Enough platforms so the highest one sits above the top edge (y < 0)
