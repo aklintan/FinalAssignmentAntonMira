@@ -4,7 +4,7 @@ import Button from './startButton.js';
 
 let character;
 let platforms = [];
-let gameState = "start"; // "start" | "playing"
+let gameState = "start"; // "start" | "playing" | "gameover"
 
 const platformSpeed = 4.5;
 const platformGap = 80;
@@ -16,6 +16,11 @@ const startButton = new Button(175, 230, 150, 50, "Start Game");
 function setup() {
     createCanvas(500, 500);
     frameRate(30);
+    resetGame();
+}
+
+function resetGame() {
+    platforms = [];
 
     character = new Character(225, 225, 50, 50);
 
@@ -45,6 +50,8 @@ function draw() {
         drawStartScreen();
     } else if (gameState === "playing") {
         updateAndDrawGameplay();
+    } else if (gameState === "gameover") {
+        drawGameOverScreen();
     }
 }
 
@@ -58,6 +65,18 @@ function drawStartScreen() {
 
     startButton.draw(mouseX, mouseY);
 }
+
+function drawGameOverScreen() {
+    push();
+    fill("white");
+    textAlign(CENTER, CENTER);
+    textSize(32);
+    text("Game Over", width / 2, 160);
+    pop();
+
+    startButton.draw(mouseX, mouseY);
+}
+
 
 function updateAndDrawGameplay() {
     character.fall();
@@ -95,15 +114,18 @@ function updateAndDrawGameplay() {
     }
 
     character.draw();
+    if (character.dead || character.y > height >= height) {
+        gameState = "gameover";
+    }
 }
 
 function mousePressed() {
     if (
-        gameState === "start" &&
+        (gameState === "start" || gameState === "gameover") &&
         startButton.isInside(mouseX, mouseY)
     ) {
+        resetGame();
         gameState = "playing";
     }
 }
-
 

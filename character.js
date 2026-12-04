@@ -45,6 +45,10 @@ export default class Character {
                 this.vy = 0;
             }
         }
+
+        if (this.y + this.height >= height) {
+            this.dead = true;
+        }
     }
 
     fall() {
