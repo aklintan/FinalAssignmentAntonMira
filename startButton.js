@@ -20,7 +20,7 @@ export default class Button {
         const isHovering = this.isInside(px, py);
 
         push();
-        fill(isHovering ? "#4ade80" : "#22c55e");
+        fill(isHovering ? "#f559c4" : "#f559c4");
         rect(this.x, this.y, this.width, this.height, 8);
 
         fill("black");

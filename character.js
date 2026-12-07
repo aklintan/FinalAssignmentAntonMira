@@ -1,14 +1,15 @@
 export default class Character {
-    constructor(x, y, width, height) {
+    constructor(x, y, width, height, image) {
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
         this.vy = 0;
+        this.image = image;
     }
 
     draw() {
-        rect(this.x, this.y, this.width, this.height);
+        image(this.image, this.x, this.y, this.width, this.height);
     }
 
     update() {

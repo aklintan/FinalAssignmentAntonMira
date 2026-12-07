@@ -4,15 +4,17 @@ export default class Platform {
     width;
     height;
 
-    constructor(x, y, width, height) {
+
+    constructor(x, y, width, height, image) {
         this.xPos = x;
         this.yPos = y;
         this.width = width;
         this.height = height;
+        this.image = image;
     }
 
     draw() {
-        rect(this.xPos, this.yPos, this.width, this.height);
+        image(this.image, this.xPos, this.yPos, this.width, this.height);
     }
 
     moveDown(speed = 2) {
@@ -24,3 +26,5 @@ export default class Platform {
         this.yPos = y;
     }
 }
+
+

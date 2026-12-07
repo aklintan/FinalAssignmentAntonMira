@@ -1,17 +1,28 @@
 import Character from './character.js';
-import Platform from './platform.js';
+import Platform from './Platform.js';
 import Button from './startButton.js';
 
 let character;
+let backgroundImage;
+let characterImage;
+let cloudImage;
+
 let platforms = [];
 let gameState = "start"; // "start" | "playing" | "gameover"
 
+
 const platformSpeed = 4.5;
 const platformGap = 80;
-const platformWidth = 90;
-const platformHeight = 20;
+const platformWidth = 110;
+const platformHeight = 97;
 
 const startButton = new Button(175, 230, 150, 50, "Start Game");
+
+function preload() {
+    backgroundImage = loadImage("./images/background.jpg");
+    characterImage = loadImage("./images/character.png");
+    cloudImage = loadImage("./images/cloud.png");
+}
 
 function setup() {
     createCanvas(500, 500);
@@ -22,7 +33,7 @@ function setup() {
 function resetGame() {
     platforms = [];
 
-    character = new Character(225, 225, 50, 50);
+    character = new Character(225, 225, 95, 95, characterImage);
 
     const platformCount = ceil(height / platformGap) + 1;
     const startPlatformY = character.y + character.height;
@@ -37,14 +48,15 @@ function resetGame() {
                 xPos,
                 startPlatformY - i * platformGap,
                 platformWidth,
-                platformHeight
+                platformHeight,
+                cloudImage
             )
         );
     }
 }
 
 function draw() {
-    background("blue");
+    image(backgroundImage, 0, 0, width, height);
 
     if (gameState === "start") {
         drawStartScreen();
@@ -115,6 +127,7 @@ function updateAndDrawGameplay() {
     }
 
     character.draw();
+
     if (character.dead || character.y > height >= height) {
         gameState = "gameover";
     }
