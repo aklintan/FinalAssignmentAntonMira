@@ -56,7 +56,7 @@ export default class Character {
     }
 
     bounce() {
-        this.vy = -2;
+        this.vy = -3;
     }
 
     

@@ -72,6 +72,7 @@ function drawGameOverScreen() {
     textAlign(CENTER, CENTER);
     textSize(32);
     text("Game Over", width / 2, 160);
+    text("Click Start Game to play again", width / 2, 210);
     pop();
 
     startButton.draw(mouseX, mouseY);
