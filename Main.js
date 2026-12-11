@@ -10,7 +10,6 @@ let cloudImage;
 let platforms = [];
 let gameState = "start"; // "start" | "playing" | "gameover"
 
-
 const platformSpeed = 4.5;
 const platformGap = 80;
 const platformWidth = 110;
@@ -43,13 +42,27 @@ function resetGame() {
             character.x + character.width / 2 - platformWidth / 2 :
             random(0, width - platformWidth);
 
+        // Choose platform type
+        let type = "normal";
+
+        if (i !== 0) {
+            let chance = random();
+
+            if (chance < 0.15) {
+                type = "breaking";
+            } else if (chance < 0.35) {
+                type = "moving";
+            }
+        }
+
         platforms.push(
             new Platform(
                 xPos,
                 startPlatformY - i * platformGap,
                 platformWidth,
                 platformHeight,
-                cloudImage
+                cloudImage,
+                type
             )
         );
     }
@@ -100,6 +113,8 @@ function updateAndDrawGameplay() {
 
         p.moveDown(platformSpeed);
 
+        p.moveSideways();
+
         if (p.yPos > height) {
             let highestY = platforms[0].yPos;
             for (let j = 1; j < platforms.length; j++) {
@@ -112,6 +127,7 @@ function updateAndDrawGameplay() {
         }
 
         let hitTopOfPlatform =
+            !p.broken &&
             character.y + character.height >= p.yPos &&
             character.y + character.height <= p.yPos + p.height &&
             character.x + character.width > p.xPos &&
@@ -121,6 +137,8 @@ function updateAndDrawGameplay() {
         if (hitTopOfPlatform) {
             character.y = p.yPos - character.height;
             character.bounce();
+
+            p.breakPlatform();
         }
 
         p.draw();
@@ -128,7 +146,7 @@ function updateAndDrawGameplay() {
 
     character.draw();
 
-    if (character.dead || character.y > height >= height) {
+    if (character.dead || character.y > height) {
         gameState = "gameover";
     }
 }
