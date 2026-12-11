@@ -6,14 +6,15 @@ let character;
 let backgroundImage;
 let characterImage;
 let cloudImage;
+let breakingCloudImage;
 
 let platforms = [];
 let gameState = "start"; // "start" | "playing" | "gameover"
 
 const platformSpeed = 4.5;
-const platformGap = 80;
+const platformGap = 160;
 const platformWidth = 110;
-const platformHeight = 97;
+const platformHeight = 55;
 
 const startButton = new Button(175, 230, 150, 50, "Start Game");
 
@@ -21,6 +22,7 @@ function preload() {
     backgroundImage = loadImage("./images/background.jpg");
     characterImage = loadImage("./images/character.png");
     cloudImage = loadImage("./images/cloud.png");
+    breakingCloudImage = loadImage("./images/askmoln.png");
 }
 
 function setup() {
@@ -32,7 +34,7 @@ function setup() {
 function resetGame() {
     platforms = [];
 
-    character = new Character(225, 225, 95, 95, characterImage);
+    character = new Character(225, 125, 95, 95, characterImage);
 
     const platformCount = ceil(height / platformGap) + 1;
     const startPlatformY = character.y + character.height;
@@ -55,13 +57,18 @@ function resetGame() {
             }
         }
 
+        let platformImage = cloudImage;
+        if (type === "breaking") {
+            platformImage = breakingCloudImage;
+        }
+
         platforms.push(
             new Platform(
                 xPos,
                 startPlatformY - i * platformGap,
                 platformWidth,
                 platformHeight,
-                cloudImage,
+                platformImage,
                 type
             )
         );

@@ -53,11 +53,11 @@ export default class Character {
     }
 
     fall() {
-        this.vy += 0.1;
+        this.vy += 0.2;
     }
 
     bounce() {
-        this.vy = -3;
+            this.vy = -3;
     }
 
     
